@@ -21,7 +21,7 @@ class resumable_calc_pi(votakvot.resumable_fn):
     # how often class state should be pickled (seconds)
     snapshot_period = datetime.timedelta(seconds=1)
 
-    # or how many iterations should happen between picli g
+    # or how many iterations should happen between pickling
     # snapshot_each = 100
 
     def init(self, n, seed):

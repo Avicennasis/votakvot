@@ -40,7 +40,7 @@ def inject_trial_into_pipeline(
     elif options is None and pipeline is None:
         options = _get_active_pipeline_options()
     else:
-        raise ValueError("Parameters `options` and `pipeline` are mutually exclusives")
+        raise ValueError("Parameters `options` and `pipeline` are mutually exclusive")
 
     tracker = tracker or core.current_tracker()
     assert isinstance(tracker, core.Tracker)
@@ -50,7 +50,7 @@ def inject_trial_into_pipeline(
     fp = f"{tracker.path}/{fname}"
 
     if getattr(tracker, '_beam__tracked', False):
-        logger.warning("Context is already attached to the pipeilne")
+        logger.warning("Context is already attached to the pipeline")
         return
     tracker._beam__tracked = True
 

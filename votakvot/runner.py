@@ -30,7 +30,7 @@ def find_runner(name: str) -> typing.Type[ARunner]:
     if len(candidate) == 1:
         return candidate[0]
     else:
-        raise ValueError(f"Found multipler runners for name {name!r}", candidate)
+        raise ValueError(f"Found multiple runners for name {name!r}", candidate)
 
 
 

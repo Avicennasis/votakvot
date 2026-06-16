@@ -5,8 +5,8 @@
 #   --tries_per_wi=10000 \
 #   --job-name=votakvot-ready-beam-job \
 #   --runner=DataflowRunner \
-#   --project=YOU_PROJECT_ID_HERE \
-#   --region=YOU REGION HERE \
+#   --project=YOUR_PROJECT_ID_HERE \
+#   --region=YOUR REGION HERE \
 #   --temp_location=gs://YOUR_BUCKET_NAME/AND_TEMP_DIRECTORY \
 #
 
@@ -43,7 +43,7 @@ logging.basicConfig(level=logging.DEBUG)
 
 
 trials_counter = pc.Counter("trials_number", "Number of trials")
-wi_time = pc.Histogram("wi_time", "Duration of singe WI")
+wi_time = pc.Histogram("wi_time", "Duration of single WI")
 
 metrics = [
     trials_counter,
@@ -132,7 +132,7 @@ def main(argv=None):
             votakvot.extras.prometheus.capture_prometheus_metrics(
                 metrics=metrics,
             ),
-            # also export metrics to GCM wrom driver & workers
+            # also export metrics to GCM from driver & workers
             votakvot.extras.gcm.export_metrics_to_gcm(
                 metrics=metrics,
                 project_id=pipeline_options.view_as(GoogleCloudOptions).project,
@@ -147,7 +147,7 @@ def main(argv=None):
         output,
         work_items=opts.work_items,
         tries_per_wi=opts.tries_per_wi,
-        _pipeline_options=pipeline_options,  # prefixed with '_" - don't include
+        _pipeline_options=pipeline_options,  # prefixed with '_' - don't include
     )
 
     print()

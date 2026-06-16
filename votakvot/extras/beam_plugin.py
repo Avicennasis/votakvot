@@ -69,7 +69,7 @@ def _current_pipeline_options() -> Dict:
         or FileSystems._pipeline_options
         # semi-official way to get pipeline options from worker runtime
         or RuntimeValueProvider.runtime_options
-        # ups, no pipeline optinos (yet?)
+        # ups, no pipeline options (yet?)
         or {}
     )
     if isinstance(res, PipelineOptions):
@@ -109,11 +109,11 @@ def _wait_and_load_pipeline_options_run():
             _maybe_load_context(opts)
             return
         else:
-            logger.debug("pipline options are still unavaliable, sleep...")
+            logger.debug("pipeline options are still unavailable, sleep...")
             time.sleep(delay)
             delay *= phi
 
-    logger.info("no pipeline optinos are")
+    logger.info("no pipeline options are")
 
 
 # Wait until pipeline options became available.
